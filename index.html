@@ -1,14 +1,702 @@
+
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Mi proyecto html</title>
+
+    <title>KNIGHT | Premium Gym Apparel</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #101010;
+            color: white;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(135deg, #080808, #390909, #111111);
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        header h1 {
+            font-size: clamp(45px, 8vw, 75px);
+            letter-spacing: 12px;
+            color: #ed2929;
+            font-weight: 900;
+        }
+
+        header p {
+            color: #cccccc;
+            letter-spacing: 4px;
+            font-size: 13px;
+        }
+
+        /* NAV */
+
+        nav {
+            background-color: #191919;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #333333;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ed2929;
+        }
+
+        /* MAIN */
+
+        main {
+            max-width: 1150px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        section {
+            padding: 50px 25px;
+            margin-bottom: 35px;
+            background-color: #191919;
+            border: 1px solid #292929;
+            border-radius: 12px;
+        }
+
+        h2 {
+            color: #ed2929;
+            font-size: 30px;
+            margin-bottom: 22px;
+            text-align: center;
+        }
+
+        h3 {
+            color: #ff4545;
+            margin: 15px 0;
+        }
+
+        p {
+            color: #cccccc;
+            margin-bottom: 15px;
+        }
+
+        .etiqueta {
+            color: #ed2929;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        /* INICIO */
+
+        .hero {
+            min-height: 480px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            background:
+                linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.85)),
+                url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600")
+                center/cover;
+
+            border: none;
+        }
+
+        .hero h2 {
+            color: white;
+            font-size: clamp(35px, 6vw, 60px);
+            font-weight: 900;
+        }
+
+        .hero h2 span {
+            color: #ed2929;
+        }
+
+        .hero p {
+            max-width: 650px;
+            font-size: 18px;
+        }
+
+        .boton {
+            display: inline-block;
+            background-color: #ed2929;
+            color: white;
+            padding: 14px 32px;
+            margin-top: 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .boton:hover {
+            background-color: white;
+            color: #ed2929;
+            transform: translateY(-3px);
+        }
+
+        /* QUIENES SOMOS */
+
+        .imagen-nosotros {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        /* PRODUCTOS */
+
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .producto {
+            background-color: #242424;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: .3s;
+            border: 1px solid #333333;
+        }
+
+        .producto:hover {
+            transform: translateY(-7px);
+            border-color: #ed2929;
+        }
+
+        .producto img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .producto-info {
+            padding: 20px;
+        }
+
+        .producto-info h3 {
+            margin-top: 0;
+        }
+
+        .producto-info p {
+            font-size: 14px;
+        }
+
+        /* SERVICIOS */
+
+        .lista-servicios {
+            max-width: 700px;
+            margin: 30px auto 0;
+        }
+
+        .lista-servicios li {
+            background-color: #242424;
+            padding: 13px 18px;
+            margin: 10px 0;
+            border-left: 3px solid #ed2929;
+            border-radius: 5px;
+            list-style-position: inside;
+            color: #dddddd;
+        }
+
+        /* VIDEO */
+
+        .video-contenedor {
+            max-width: 800px;
+            margin: 30px auto;
+        }
+
+        iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+            border-radius: 10px;
+        }
+
+        /* ASIDE */
+
+        aside {
+            background: linear-gradient(120deg, #390909, #191919);
+            border: 1px solid #652020;
+            border-left: 5px solid #ed2929;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 35px;
+        }
+
+        aside h2 {
+            text-align: left;
+        }
+
+        /* CONTACTO */
+
+        .contacto-info {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .contacto-info p {
+            padding: 12px;
+            background-color: #242424;
+            border-radius: 5px;
+        }
+
+        .contacto-info a {
+            color: #ff5555;
+            text-decoration: none;
+        }
+
+        .contacto-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: #080808;
+            border-top: 2px solid #ed2929;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        footer h2 {
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: #999999;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            header h1 {
+                letter-spacing: 5px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            section {
+                padding: 35px 18px;
+            }
+
+            .hero {
+                min-height: 400px;
+            }
+
+        }
+
+    </style>
+
 </head>
+
 <body>
-    <h1> Sistema de gestion academica</h1>
-    <h2>Plataforma para organizar estudiantes, cursos y matrículas de manera sencilla y eficiente.</h2>
-    <h3>Desarrollado por: Jordan Alejandro Pinto Hernandez</h3>
-    
+
+    <!-- ENCABEZADO -->
+
+    <header>
+
+        <h1>KNIGHT</h1>
+
+        <p>PREMIUM GYM APPAREL</p>
+
+        <p>UNLEASH YOUR POTENTIAL.</p>
+
+    </header>
+
+
+    <!-- MENU DE NAVEGACION -->
+
+    <nav>
+
+        <a href="#inicio">INICIO</a>
+
+        <a href="#nosotros">QUIÉNES SOMOS</a>
+
+        <a href="#productos">PRODUCTOS</a>
+
+        <a href="#contacto">CONTACTO</a>
+
+    </nav>
+
+
+    <main>
+
+        <!-- SECCION INICIO -->
+
+        <section id="inicio" class="hero">
+
+            <p class="etiqueta">KNIGHT PERFORMANCE</p>
+
+            <h2>
+                TRAIN HARDER.
+                <br>
+                <span>LOOK STRONGER.</span>
+            </h2>
+
+            <p>
+                No es solo ropa deportiva.
+                Es actitud, disciplina y estilo.
+                Descubre una nueva forma de vivir el gimnasio.
+            </p>
+
+            <a href="#productos" class="boton">
+                DESCUBRIR COLECCIÓN
+            </a>
+
+        </section>
+
+
+        <!-- SECCION QUIENES SOMOS -->
+
+        <section id="nosotros">
+
+            <p class="etiqueta">NUESTRA IDENTIDAD</p>
+
+            <h2>¿QUIÉNES SOMOS?</h2>
+
+            <article>
+
+                <p>
+                    KNIGHT es una marca de ropa deportiva enfocada
+                    en las personas que sienten pasión por el gimnasio,
+                    el entrenamiento y el estilo de vida fitness.
+                    Nuestro proyecto nace con la idea de ofrecer
+                    prendas que combinen calidad, comodidad,
+                    resistencia y diseños modernos para acompañar
+                    cada entrenamiento.
+
+                    Nos inspiramos en la cultura fitness y en marcas
+                    internacionales de ropa deportiva, buscando
+                    desarrollar una identidad propia. Nuestra
+                    colección incluye camisetas oversized, prendas
+                    de compresión, shorts y diferentes artículos
+                    deportivos.
+
+                    Nuestra misión es brindar ropa que permita a
+                    nuestros clientes sentirse cómodos y seguros
+                    mientras realizan sus actividades físicas.
+                    También buscamos transmitir valores como la
+                    disciplina, la constancia, el esfuerzo y la
+                    superación personal.
+
+                    KNIGHT no representa solamente una forma de
+                    vestir, sino una mentalidad enfocada en mejorar
+                    cada día. Queremos convertirnos en una marca
+                    reconocida dentro de la comunidad fitness por
+                    nuestra calidad, creatividad y compromiso con
+                    nuestros clientes.
+                </p>
+
+                <img
+                    class="imagen-nosotros"
+                    src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1200"
+                    alt="Personas entrenando en un gimnasio">
+
+            </article>
+
+        </section>
+
+
+        <!-- SECCION PRODUCTOS -->
+
+        <section id="productos">
+
+            <p class="etiqueta">KNIGHT COLLECTION</p>
+
+            <h2>NUESTROS PRODUCTOS</h2>
+
+            <p style="text-align:center;">
+                Diseñados para acompañarte en cada repetición.
+                Calidad, comodidad y estilo en una sola colección.
+            </p>
+
+            <div class="productos">
+
+                <!-- PRODUCTO 1 -->
+
+                <article class="producto">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700"
+                        alt="Camiseta deportiva oversized">
+
+                    <div class="producto-info">
+
+                        <span class="etiqueta">01 / APPAREL</span>
+
+                        <h3>OVERSIZED T-SHIRT</h3>
+
+                        <p>
+                            Camisetas de estilo urbano con diseños
+                            deportivos para el gimnasio.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PRODUCTO 2 -->
+
+                <article class="producto">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=700"
+                        alt="Camiseta de entrenamiento">
+
+                    <div class="producto-info">
+
+                        <span class="etiqueta">02 / PERFORMANCE</span>
+
+                        <h3>COMPRESSION SHIRT</h3>
+
+                        <p>
+                            Prendas deportivas de ajuste cómodo
+                            para acompañar tus entrenamientos.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PRODUCTO 3 -->
+
+                <article class="producto">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=700&q=80"
+                        alt="Shorts deportivos de entrenamiento">
+
+                    <div class="producto-info">
+
+                        <span class="etiqueta">03 / TRAINING</span>
+
+                        <h3>GYM SHORTS</h3>
+
+                        <p>
+                            Shorts deportivos versátiles para
+                            entrenamientos y actividades físicas.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <h3>OTROS PRODUCTOS Y SERVICIOS</h3>
+
+            <ul class="lista-servicios">
+
+                <li>Camisetas deportivas oversized.</li>
+
+                <li>Camisetas de compresión.</li>
+
+                <li>Shorts para entrenamiento.</li>
+
+                <li>Conjuntos deportivos.</li>
+
+                <li>Ropa fitness para hombre y mujer.</li>
+
+                <li>Próximas colecciones exclusivas.</li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- VIDEO DE YOUTUBE -->
+
+        <section id="inspiracion">
+
+            <p class="etiqueta">FITNESS MOTIVATION</p>
+
+            <h2>NO PAIN, NO GAIN.</h2>
+
+            <p style="text-align:center;">
+                La disciplina construye resultados.
+                Encuentra inspiración para superar tus propios límites.
+            </p>
+
+            <div class="video-contenedor">
+
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/FZCjP2Q8eLU"
+                    title="Video motivacional de entrenamiento"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+            <p style="text-align:center;">
+                Inspiración fitness: David Laid.
+            </p>
+
+        </section>
+
+
+        <!-- INFORMACION COMPLEMENTARIA -->
+
+        <aside>
+
+            <p class="etiqueta">KNIGHT EXCLUSIVE</p>
+
+            <h2>¿POR QUÉ ELEGIR KNIGHT?</h2>
+
+            <p>
+                Buscamos ofrecer una experiencia deportiva
+                diferente, combinando diseños modernos,
+                comodidad y calidad en nuestras prendas.
+            </p>
+
+            <h3>NUEVA COLECCIÓN PRÓXIMAMENTE</h3>
+
+            <p>
+                Mantente atento a nuestros próximos lanzamientos
+                y descubre nuevos diseños para tu entrenamiento.
+            </p>
+
+            <p>
+                <strong>Horario de atención:</strong>
+                Lunes a viernes, de 09:00 a 17:00.
+            </p>
+
+            <p>
+                <strong>Ubicación:</strong> Ecuador.
+            </p>
+
+        </aside>
+
+
+        <!-- SECCION CONTACTO -->
+
+        <section id="contacto">
+
+            <p class="etiqueta">GET IN TOUCH</p>
+
+            <h2>CONTÁCTANOS</h2>
+
+            <div class="contacto-info">
+
+                <p>
+                    <strong>Correo electrónico:</strong>
+
+                    <a href="mailto:contacto@knight.com">
+                        contacto@knight.com
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Teléfono:</strong>
+                    +593 999 999 999
+                </p>
+
+                <p>
+                    <strong>Dirección:</strong>
+                    Ecuador.
+                </p>
+
+                <p>
+                    <strong>REDES SOCIALES:</strong>
+                </p>
+
+                <p>
+
+                    <a href="https://www.instagram.com/"
+                       target="_blank">
+                        Instagram
+                    </a>
+
+                    |
+
+                    <a href="https://www.facebook.com/"
+                       target="_blank">
+                        Facebook
+                    </a>
+
+                    |
+
+                    <a href="https://www.tiktok.com/"
+                       target="_blank">
+                        TikTok
+                    </a>
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PAGINA -->
+
+    <footer>
+
+        <h2>KNIGHT</h2>
+
+        <p>Ropa de la mas alta calidad.</p>
+
+        <p>
+            Desarrollado por: Jordan Alejandro Pinto Hernandez
+        </p>
+
+        <p>
+            Asignatura: Desarrollo de Aplicaciones Web
+        </p>
+
+        <p>
+            © 2026 KNIGHT. Todos los derechos reservados.
+        </p>
+
+    </footer>
+
 </body>
+
 </html>
